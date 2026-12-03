@@ -61,6 +61,7 @@ contains at most 2^d vectors of {0,1}ⁿ (project injectively onto d pivot coord
 |---|---|---|
 | Exhaustive minimum number of distinct rows over **all** ASMs | `code/asm_min.c` | n ≤ 9 (911,835,460 ASMs at n = 9) |
 | Independent enumeration: real rank of every ASM (the ruler is the only rank-3 ASM at n = 7) | `code/asm_rank.py` (numpy) | n ≤ 7 |
+| Exact real rank of every ASM (fraction-free Bareiss elimination, integer arithmetic): minimum rank 1, 2, 2, 3, 3, 3, 3, 4, attained by 1, 2, 1, 16, 9, 4, 1, 912 ASMs | `code/asm_rank_census_exact.py` → `data/exact_rank_census_n1_8.txt` | n ≤ 8 (10,850,216 ASMs at n = 8) |
 | Doubling construction is an ASM with ⌈log₂(n+1)⌉ distinct rows; exact rational rank | `code/construct.py` | n ≤ 300 (rank for n ≤ 80) |
 | Ruler family Rₖ: ASM, sign factorisation, exact rank k | `code/ruler_verify.py` | k ≤ 7 (n ≤ 127) |
 | Kernel-checked proof of the n = 6 and n = 7 counterexamples | `lean/AsmRank.lean` (Lean 4 + Mathlib) | n = 6, 7 |
@@ -76,6 +77,7 @@ gcc -O2 -o asm_min code/asm_min.c && ./asm_min 8
 python code/construct.py 300
 python code/ruler_verify.py
 python code/explicit_construction.py 700
+python code/asm_rank_census_exact.py 8     # exact rank of every ASM, n ≤ 8 (pure Python; n = 8 is slow)
 cd lean && lake env lean AsmPmRank.lean   # inside a Lean 4.36.0 + Mathlib v4.36.0 project
 cd lean && lake env lean AsmRank.lean     # n = 6, 7 by direct computation
 ```

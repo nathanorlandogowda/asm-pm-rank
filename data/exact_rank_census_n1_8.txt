@@ -1,0 +1,8 @@
+1 ASMs 1 min rank 1 #attaining 1 hist {1: 1}
+2 ASMs 2 min rank 2 #attaining 2 hist {2: 2}
+3 ASMs 7 min rank 2 #attaining 1 hist {2: 1, 3: 6}
+4 ASMs 42 min rank 3 #attaining 16 hist {3: 16, 4: 26}
+5 ASMs 429 min rank 3 #attaining 9 hist {3: 9, 4: 244, 5: 176}
+6 ASMs 7436 min rank 3 #attaining 4 hist {3: 4, 4: 640, 5: 4724, 6: 2068}
+7 ASMs 218348 min rank 3 #attaining 1 hist {3: 1, 4: 881, 5: 36972, 6: 136238, 7: 44256}
+8 ASMs 10850216 min rank 4 #attaining 912 hist {4: 912, 5: 146220, 6: 2594420, 7: 6382724, 8: 1725940}

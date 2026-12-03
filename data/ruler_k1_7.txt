@@ -1,0 +1,7 @@
+k=1 n=1 ASM=True BC=A:True entries_ok=True #types=1 exact_rank=1 conjectured_min=1
+k=2 n=3 ASM=True BC=A:True entries_ok=True #types=2 exact_rank=2 conjectured_min=2
+k=3 n=7 ASM=True BC=A:True entries_ok=True #types=3 exact_rank=3 conjectured_min=4
+k=4 n=15 ASM=True BC=A:True entries_ok=True #types=4 exact_rank=4 conjectured_min=6
+k=5 n=31 ASM=True BC=A:True entries_ok=True #types=5 exact_rank=5 conjectured_min=10
+k=6 n=63 ASM=True BC=A:True entries_ok=True #types=6 exact_rank=6 conjectured_min=14
+k=7 n=127 ASM=True BC=A:True entries_ok=True #types=7 exact_rank=skip conjectured_min=21

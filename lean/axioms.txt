@@ -1,0 +1,3 @@
+'AsmRank.conjecture_5_4_fails_n7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AsmRank.conjecture_5_4_fails_n6' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0

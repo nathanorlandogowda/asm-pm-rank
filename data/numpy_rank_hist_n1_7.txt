@@ -1,0 +1,7 @@
+1 ASMs 1 formula 1 min real rank 1 hist {np.int64(1): 1} example [(1,)]
+2 ASMs 2 formula 2 min real rank 2 hist {np.int64(2): 2} example [(0, 1), (1, 0)]
+3 ASMs 7 formula 2 min real rank 2 hist {np.int64(2): 1, np.int64(3): 6} example [(0, 1, 0), (1, -1, 1), (0, 1, 0)]
+4 ASMs 42 formula 3 min real rank 3 hist {np.int64(3): 16, np.int64(4): 26} example [(0, 0, 0, 1), (0, 1, 0, 0), (1, -1, 1, 0), (0, 1, 0, 0)]
+5 ASMs 429 formula 3 min real rank 3 hist {np.int64(3): 9, np.int64(4): 244, np.int64(5): 176} example [(0, 0, 0, 1, 0), (0, 1, 0, 0, 0), (1, -1, 1, -1, 1), (0, 0, 0, 1, 0), (0, 1, 0, 0, 0)]
+6 ASMs 7436 formula 4 min real rank 3 hist {np.int64(3): 4, np.int64(4): 640, np.int64(5): 4724, np.int64(6): 2068} example [(0, 0, 0, 1, 0, 0), (0, 1, 0, -1, 1, 0), (0, 0, 0, 1, 0, 0), (1, -1, 1, 0, -1, 1), (0, 1, 0, -1, 1, 0), (0, 0, 0, 1, 0, 0)]
+7 ASMs 218348 formula 4 min real rank 3 hist {np.int64(3): 1, np.int64(4): 881, np.int64(5): 36972, np.int64(6): 136238, np.int64(7): 44256} example [(0, 0, 0, 1, 0, 0, 0), (0, 1, 0, -1, 0, 1, 0), (0, 0, 0, 1, 0, 0, 0), (1, -1, 1, -1, 1, -1, 1), (0, 0, 0, 1, 0, 0, 0), (0, 1, 0, -1, 0, 1, 0), (0, 0, 0, 1, 0, 0, 0)]

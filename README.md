@@ -1,0 +1,79 @@
+# The minimum ±-rank of an alternating sign matrix is ⌈log₂(n+1)⌉
+
+**A counterexample to Conjecture 5.4 of Brualdi and Dahl, *The ±-rank of a (0,±1)-matrix*,
+Linear Algebra and its Applications (2025), doi:10.1016/j.laa.2025.10.021.**
+
+Author: Nathan Orlando Gowda (Universitas Padjadjaran).
+
+## Statement
+
+For a (0,±1)-matrix A, rank±(A) is the least r such that A = BC with B of size n×r and C of size r×n,
+both with entries in {−1, 0, 1} (Definition 1.1 of the paper). Let r±*(𝒜ₙ) be the minimum ±-rank of an
+n×n alternating sign matrix (ASM). Brualdi and Dahl conjectured
+
+  r±*(𝒜ₙ) = ⌈2√(n+1) − 2⌉   (Conjecture 5.4),
+
+the minimum *term* rank of an n×n ASM (Brualdi, Kiernan, Meyer, Schroeder, LAA 2013).
+
+**Theorem.** For every n ≥ 1,
+
+  r±*(𝒜ₙ) = min{ rank(A) : A an n×n ASM } = ⌈log₂(n+1)⌉.
+
+Consequently Conjecture 5.4 holds only for n ∈ {1, 2, 3, 4, 5, 8} and fails for n = 6, 7 and every n ≥ 9.
+The conjectured value grows like 2√n, the true value like log₂ n (for n = 63: 14 versus 6).
+
+## Smallest counterexample (n = 6; the conjecture predicts 4)
+
+```
+A = [ 0  0  0  1  0  0 ]      B = [1 0 0]      C = [ 0  0  0  1  0  0 ]
+    [ 0  1  0 -1  1  0 ]          [0 1 0]          [ 0  1  0 -1  1  0 ]
+    [ 0  0  0  1  0  0 ]          [1 0 0]          [ 1 -1  1  0 -1  1 ]
+    [ 1 -1  1  0 -1  1 ]          [0 0 1]
+    [ 0  1  0 -1  1  0 ]          [0 1 0]
+    [ 0  0  0  1  0  0 ]          [1 0 0]
+```
+
+A is an ASM and A = BC, so rank±(A) ≤ 3 < 4 = ⌈2√7 − 2⌉.
+For n = 7, the "ruler" ASM R₃ (A[i][c] = 1 if ν₂(i)+ν₂(c) = 2, −1 if > 2, else 0) has only three distinct
+rows, so rank±(R₃) = 3 < 4 = ⌈2√8 − 2⌉.
+
+## Proof
+
+*Upper bound.* rank±(A) ≤ number of distinct rows of A (take B = the 0/1 indicators of the row types and
+C = the distinct rows). From an m×m ASM X with k distinct rows we build:
+
+* size 2m+1: rows X, F, X, where m+1 new columns are interleaved as N o N o … o N with the old columns
+  (in their order); F is +1 on the new columns and −1 on the old ones;
+* size 2m: rows X, S, X without its first row. The first row of X is a unit vector e_p. A new column is put
+  before every old column except p, and one more at the end. S is +1 on new columns, −1 on old columns except 0 at p.
+
+New columns are 0 in the copied rows. In both cases every column partial sum stays in {0,1} and ends at 1,
+every row alternates, and exactly one new row type appears. Starting from [1], this gives every n in
+[2^(k−1), 2^k − 1] an n×n ASM with k = ⌈log₂(n+1)⌉ distinct rows.
+
+*Lower bound.* rank±(A) ≥ rank(A). For an ASM, the column partial sums Tᵢ = A₁ + ⋯ + Aᵢ (i = 0,…,n) are 0/1
+vectors with |Tᵢ| = i. So n+1 distinct 0/1 vectors lie in the row space of A. A d-dimensional subspace of ℝⁿ
+contains at most 2^d vectors of {0,1}ⁿ (project injectively onto d pivot coordinates). Hence 2^rank(A) ≥ n+1.
+
+## Verification (independent methods)
+
+| Check | Method | Range |
+|---|---|---|
+| Exhaustive minimum number of distinct rows and real rank over **all** ASMs | `code/asm_min.c` | n ≤ 9 (911,835,460 ASMs at n = 9) |
+| Independent enumeration, real-rank histogram | `code/asm_rank.py` (numpy) | n ≤ 7 |
+| Doubling construction is an ASM with ⌈log₂(n+1)⌉ distinct rows; exact rational rank | `code/construct.py` | n ≤ 300 (rank for n ≤ 80) |
+| Ruler family Rₖ: ASM, sign factorisation, exact rank k | `code/ruler_verify.py` | k ≤ 7 (n ≤ 127) |
+| Kernel-checked proof of the n = 6 and n = 7 counterexamples | `lean/AsmRank.lean` (Lean 4 + Mathlib) | n = 6, 7 |
+
+Exhaustive minima (n = 1…9): 1, 2, 2, 3, 3, 3, 3, 4, 4 = ⌈log₂(n+1)⌉; conjectured values: 1, 2, 2, 3, 3, 4, 4, 4, 5.
+
+## Reproduce
+
+```
+gcc -O2 -o asm_min code/asm_min.c && ./asm_min 8
+python code/construct.py 300
+python code/ruler_verify.py
+cd lean && lake env lean AsmRank.lean     # inside a Lean 4 + Mathlib project
+```
+
+Computations and drafting were assisted by an AI system; all results were checked as described above.

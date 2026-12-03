@@ -1,3 +1,16 @@
+# lake env lean AsmPmRank.lean   (Lean 4.36.0, Mathlib v4.36.0 rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+'AsmPm.n6_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AsmPm.n6_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AsmPm.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AsmPm.min_pm_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AsmPm.conjecture_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Mutation controls (each deliberately false variant is rejected; the proof then depends on sorryAx):
+#  add n = 6 to the equality set           -> 1 error
+#  lower bound n + 2 <= 2^r                -> 2 errors
+#  shift the merged rows by one            -> 4 errors
+#  claim the minimum is clog - 1           -> 4 errors
+
+# lake env lean AsmRank.lean   (n = 6, 7 only, earlier file)
 'AsmRank.conjecture_5_4_fails_n7' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AsmRank.conjecture_5_4_fails_n6' depends on axioms: [propext, Classical.choice, Quot.sound]
-EXIT 0

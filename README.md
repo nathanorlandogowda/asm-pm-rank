@@ -64,6 +64,8 @@ contains at most 2^d vectors of {0,1}ⁿ (project injectively onto d pivot coord
 | Doubling construction is an ASM with ⌈log₂(n+1)⌉ distinct rows; exact rational rank | `code/construct.py` | n ≤ 300 (rank for n ≤ 80) |
 | Ruler family Rₖ: ASM, sign factorisation, exact rank k | `code/ruler_verify.py` | k ≤ 7 (n ≤ 127) |
 | Kernel-checked proof of the n = 6 and n = 7 counterexamples | `lean/AsmRank.lean` (Lean 4 + Mathlib) | n = 6, 7 |
+| **Kernel-checked proof of the whole theorem for every n ≥ 1**: min ±-rank = ⌈log₂(n+1)⌉ (lower bound for any integer factorization, explicit ASM and explicit factorization), and ⌈log₂(n+1)⌉ = ⌈2√(n+1) − 2⌉ exactly for n ∈ {1,2,3,4,5,8} | `lean/AsmPmRank.lean` (Lean 4.36.0 + Mathlib v4.36.0, no `sorry`, standard axioms only) | all n ≥ 1 |
+| Closed-form construction (ruler with rows h…h+d merged, d odd columns deleted) is an ASM, equals B·C with k = ⌈log₂(n+1)⌉ | `code/explicit_construction.py` | n ≤ 700 |
 
 Exhaustive minima (n = 1…9): 1, 2, 2, 3, 3, 3, 3, 4, 4 = ⌈log₂(n+1)⌉; conjectured values: 1, 2, 2, 3, 3, 4, 4, 4, 5.
 
@@ -73,7 +75,9 @@ Exhaustive minima (n = 1…9): 1, 2, 2, 3, 3, 3, 3, 4, 4 = ⌈log₂(n+1)⌉; co
 gcc -O2 -o asm_min code/asm_min.c && ./asm_min 8
 python code/construct.py 300
 python code/ruler_verify.py
-cd lean && lake env lean AsmRank.lean     # inside a Lean 4 + Mathlib project
+python code/explicit_construction.py 700
+cd lean && lake env lean AsmPmRank.lean   # inside a Lean 4.36.0 + Mathlib v4.36.0 project
+cd lean && lake env lean AsmRank.lean     # n = 6, 7 by direct computation
 ```
 
 Computations and drafting were assisted by an AI system; all results were checked as described above.

@@ -1,7 +1,7 @@
 # The minimum ±-rank of an alternating sign matrix is ⌈log₂(n+1)⌉
 
 **A counterexample to Conjecture 5.4 of Brualdi and Dahl, *The ±-rank of a (0,±1)-matrix*,
-Linear Algebra and its Applications (2025), doi:10.1016/j.laa.2025.10.021.**
+Linear Algebra and its Applications 730 (2026) 318–343, doi:10.1016/j.laa.2025.10.021.**
 
 Author: Nathan Orlando Gowda (Universitas Padjadjaran).
 
@@ -59,8 +59,8 @@ contains at most 2^d vectors of {0,1}ⁿ (project injectively onto d pivot coord
 
 | Check | Method | Range |
 |---|---|---|
-| Exhaustive minimum number of distinct rows and real rank over **all** ASMs | `code/asm_min.c` | n ≤ 9 (911,835,460 ASMs at n = 9) |
-| Independent enumeration, real-rank histogram | `code/asm_rank.py` (numpy) | n ≤ 7 |
+| Exhaustive minimum number of distinct rows over **all** ASMs | `code/asm_min.c` | n ≤ 9 (911,835,460 ASMs at n = 9) |
+| Independent enumeration: real rank of every ASM (the ruler is the only rank-3 ASM at n = 7) | `code/asm_rank.py` (numpy) | n ≤ 7 |
 | Doubling construction is an ASM with ⌈log₂(n+1)⌉ distinct rows; exact rational rank | `code/construct.py` | n ≤ 300 (rank for n ≤ 80) |
 | Ruler family Rₖ: ASM, sign factorisation, exact rank k | `code/ruler_verify.py` | k ≤ 7 (n ≤ 127) |
 | Kernel-checked proof of the n = 6 and n = 7 counterexamples | `lean/AsmRank.lean` (Lean 4 + Mathlib) | n = 6, 7 |

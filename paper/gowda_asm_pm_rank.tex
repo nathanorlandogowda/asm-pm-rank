@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\rpm}{\operatorname{rank}_{\pm}}
+\newcommand{\A}{\mathcal{A}}
+
+\title{The minimum $\pm$-rank of an $n\times n$ alternating sign matrix\\ is $\lceil\log_2(n+1)\rceil$}
+\author{Nathan Orlando Gowda\\ \small Universitas Padjadjaran, Indonesia}
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Brualdi and Dahl defined the $\pm$-rank of a $(0,\pm1)$-matrix $A$ as the least $r$ such that $A=BC$ with $B$ and $C$ $(0,\pm1)$-matrices having $r$ columns and $r$ rows, respectively, and conjectured that the minimum $\pm$-rank of an $n\times n$ alternating sign matrix equals $\lceil 2\sqrt{n+1}-2\rceil$, the minimum term rank of such a matrix. We show that the minimum $\pm$-rank, and also the minimum real rank, of an $n\times n$ alternating sign matrix equals $\lceil \log_2(n+1)\rceil$ for every $n\ge1$. Consequently the conjecture holds only for $n\in\{1,2,3,4,5,8\}$ and fails for $n=6$, $n=7$ and every $n\ge 9$; the gap between the conjectured and the true value is unbounded. The proof is short: a doubling construction for the upper bound and Odlyzko's bound on $0/1$ vectors in a subspace for the lower bound. The small cases are confirmed by exhaustive enumeration of all alternating sign matrices of order $n\le 9$, and the counterexamples for $n=6,7$ are checked in Lean~4.
+\end{abstract}
+
+\section{Introduction}
+
+An \emph{alternating sign matrix} (ASM) is a square $(0,\pm1)$-matrix in which, in every row and every column, the nonzero entries alternate in sign, beginning and ending with $+1$. Equivalently, every partial row sum and every partial column sum lies in $\{0,1\}$ and every full row and column sum equals $1$. Let $\A_n$ denote the set of $n\times n$ ASMs.
+
+Brualdi and Dahl~\cite{BD} introduced the following notion.
+
+\paragraph{Definition {\cite[Definition 1.1]{BD}}.} The \emph{$\pm$-rank} $\rpm(A)$ of an $m\times n$ $(0,\pm1)$-matrix $A$ is the smallest $r$ such that $A=BC$ where $B$ is an $m\times r$ and $C$ an $r\times n$ matrix, both with entries in $\{0,\pm1\}$.
+
+Clearly $\operatorname{rank}(A)\le\rpm(A)$. For ASMs they set $r_\pm^*(\A_n)=\min\{\rpm(A): A\in\A_n\}$ and proposed:
+
+\begin{conjecture}[{\cite[Conjecture 5.4]{BD}}]\label{conj}
+For every $n\ge 1$, $r_\pm^*(\A_n)=\lceil 2\sqrt{n+1}-2\rceil$.
+\end{conjecture}
+
+The right-hand side is the minimum \emph{term rank} of an $n\times n$ ASM, determined by Brualdi, Kiernan, Meyer and Schroeder~\cite{BKMS}. We determine $r_\pm^*(\A_n)$ exactly.
+
+\begin{theorem}\label{thm:main}
+For every $n\ge 1$,
+\[
+r_\pm^*(\A_n)\;=\;\min\{\operatorname{rank}(A):A\in\A_n\}\;=\;\lceil\log_2(n+1)\rceil .
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor}
+Conjecture~\ref{conj} holds exactly for $n\in\{1,2,3,4,5,8\}$. It fails for $n=6$, $n=7$ and all $n\ge9$, and $\lceil 2\sqrt{n+1}-2\rceil-\lceil\log_2(n+1)\rceil\to\infty$.
+\end{corollary}
+
+\begin{proof}[Proof of Corollary~\ref{cor} from Theorem~\ref{thm:main}]
+For $n\le 8$ compare the two values directly (Table~\ref{tab}). For $n\ge 9$ put $x=n+1\ge10$ and $f(x)=2\sqrt{x}-2-\log_2x$. Then $f(10)>1$ and $f'(x)=x^{-1/2}-1/(x\ln 2)>0$ for $x>(1/\ln 2)^2\approx 2.08$, so $f(x)>1$ and hence $\lceil 2\sqrt{x}-2\rceil\ge\lceil\log_2 x\rceil+1$. Since $f(x)\to\infty$, the gap is unbounded.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lrrrrrrrrrrrrr@{}}
+\toprule
+$n$ & 1&2&3&4&5&6&7&8&9&15&31&63&127\\
+\midrule
+$\lceil 2\sqrt{n+1}-2\rceil$ (conjectured) & 1&2&2&3&3&4&4&4&5&6&10&14&21\\
+$\lceil \log_2(n+1)\rceil$ (true value) & 1&2&2&3&3&3&3&4&4&4&5&6&7\\
+\bottomrule
+\end{tabular}
+\caption{Conjectured and true values of $r_\pm^*(\A_n)$. For $n\le 9$ the true values were also confirmed by exhaustive enumeration (Section~\ref{sec:comp}).}\label{tab}
+\end{table}
+
+\begin{example}[the smallest counterexample, $n=6$]
+\[
+\begin{pmatrix}
+0&0&0&1&0&0\\
+0&1&0&-1&1&0\\
+0&0&0&1&0&0\\
+1&-1&1&0&-1&1\\
+0&1&0&-1&1&0\\
+0&0&0&1&0&0
+\end{pmatrix}
+=
+\begin{pmatrix}
+1&0&0\\0&1&0\\1&0&0\\0&0&1\\0&1&0\\1&0&0
+\end{pmatrix}
+\begin{pmatrix}
+0&0&0&1&0&0\\
+0&1&0&-1&1&0\\
+1&-1&1&0&-1&1
+\end{pmatrix}.
+\]
+The left-hand matrix is an ASM with $\pm$-rank at most $3$, whereas Conjecture~\ref{conj} predicts $\lceil2\sqrt7-2\rceil=4$. For $n=7$, the \emph{ruler} ASM $R_3$, with entries $1$ if $\nu_2(i)+\nu_2(c)=2$, $-1$ if $\nu_2(i)+\nu_2(c)>2$ and $0$ otherwise ($1\le i,c\le 7$, $\nu_2$ the $2$-adic valuation), has three distinct rows and $\pm$-rank $3<4=\lceil2\sqrt8-2\rceil$.
+\end{example}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+\subsection{Lower bound}
+
+\begin{lemma}[Odlyzko~\cite{Od}]\label{lem:od}
+A linear subspace $V\subseteq\mathbb{R}^n$ of dimension $d$ contains at most $2^d$ vectors of $\{0,1\}^n$.
+\end{lemma}
+
+\begin{proof}
+Choose a basis of $V$ and put it in reduced row echelon form; let $J$ be its set of $d$ pivot coordinates. The projection $V\to\mathbb{R}^J$ is injective, and it maps $\{0,1\}^n\cap V$ into $\{0,1\}^J$, which has $2^d$ elements.
+\end{proof}
+
+Let $A\in\A_n$ with rows $a_1,\dots,a_n$, and let $T_i=a_1+\dots+a_i$ for $0\le i\le n$. Because every partial column sum of an ASM is $0$ or $1$, each $T_i$ is a $0/1$ vector; because every full row sum is $1$, $T_i$ has exactly $i$ ones. So $T_0,\dots,T_n$ are $n+1$ distinct $0/1$ vectors in the row space of $A$, and Lemma~\ref{lem:od} gives $2^{\operatorname{rank}(A)}\ge n+1$. Hence
+\[
+\rpm(A)\ \ge\ \operatorname{rank}(A)\ \ge\ \lceil\log_2(n+1)\rceil .
+\]
+
+\subsection{Upper bound}
+
+If a matrix $A$ has $k$ distinct rows $c_1,\dots,c_k$, then $A=BC$ where $C$ has rows $c_1,\dots,c_k$ and $B$ is the $0/1$ matrix with $B_{ij}=1$ exactly when row $i$ of $A$ equals $c_j$. For a $(0,\pm1)$-matrix both factors are $(0,\pm1)$-matrices, so $\rpm(A)$ is at most the number of distinct rows of $A$. It therefore suffices to construct, for every $n$, an ASM of order $n$ with $\lceil\log_2(n+1)\rceil$ distinct rows.
+
+We use two doubling steps. Let $X\in\A_m$ have rows $x_1,\dots,x_m$ and $k$ distinct rows. In both steps the old columns of $X$ keep their relative order, some new columns are inserted, and every copied row $x_i$ is extended by zeros in the new columns (we keep writing $x_i$ for the extended row).
+
+\paragraph{Odd step ($m\mapsto 2m+1$).} Insert $m+1$ new columns so that new and old columns alternate, starting and ending with a new one. Let $F$ be the row that is $+1$ on every new column and $-1$ on every old column, and take the rows
+\[
+x_1,\dots,x_m,\ F,\ x_1,\dots,x_m .
+\]
+
+\paragraph{Even step ($m\mapsto 2m$).} The first row of an ASM equals its first partial column sums, so it is a $0/1$ vector with one $1$: $x_1=e_p$. Insert one new column immediately before each old column other than column $p$, and one more new column after the last column; this adds $m$ columns. Let $S$ be the row that is $+1$ on every new column, $-1$ on every old column other than $p$, and $0$ in column $p$, and take the rows
+\[
+x_1,\dots,x_m,\ S,\ x_2,\dots,x_m .
+\]
+
+\begin{lemma}\label{lem:double}
+Both steps produce an ASM, of order $2m+1$ and $2m$ respectively, with exactly $k+1$ distinct rows.
+\end{lemma}
+
+\begin{proof}
+\emph{Rows.} Inserting zeros does not change the sequence of nonzero entries of a row, so the copied rows remain alternating with sum $1$. Reading $F$ from left to right gives $+1,-1,+1,\dots,-1,+1$. Reading $S$ from left to right, each old column $j\ne p$ contributes the pair $+1,-1$ (the new column before it, then itself), column $p$ contributes nothing, and the final new column contributes $+1$; so $S$ also reads $+1,-1,\dots,+1,-1,+1$. Hence $F$ and $S$ are alternating with sum $1$.
+
+\emph{Columns, odd step.} A new column has a single nonzero entry, $+1$ in row $F$. An old column $j$ reads: the column $j$ of $X$ (partial sums in $\{0,1\}$, total $1$), then $-1$ (running total $0$), then column $j$ of $X$ again (partial sums in $\{0,1\}$, total $1$).
+
+\emph{Columns, even step.} A new column has a single nonzero entry, $+1$ in row $S$. For an old column $j\ne p$, the entry of $x_1$ is $0$, so column $j$ of $X$ has total $1$, the entry of $S$ brings the running total to $0$, and the remaining entries of $x_2,\dots,x_m$ have the same partial sums as column $j$ of $X$ (because $x_{1j}=0$), ending at $1$. For column $p$ the running total after the first copy is $1$, the entry of $S$ is $0$, and after the entries of $x_2,\dots,x_r$ it equals $\sum_{i\le r}x_{ip}\in\{0,1\}$, ending at $1$.
+
+\emph{Distinct rows.} The copied rows have exactly the $k$ distinct types of $X$ and vanish on the new columns, while $F$ and $S$ do not. So exactly one new row type appears.
+\end{proof}
+
+Starting from $[1]\in\A_1$ (one distinct row), define $M_1=[1]$ and, for $n\ge2$, let $M_n$ be obtained from $M_{\lfloor n/2\rfloor}$ by the odd step if $n$ is odd and by the even step if $n$ is even. By Lemma~\ref{lem:double}, $M_n\in\A_n$ and $M_n$ has $1+\lfloor\log_2 n\rfloor=\lceil\log_2(n+1)\rceil$ distinct rows. Hence $\rpm(M_n)\le\lceil\log_2(n+1)\rceil$. Together with the lower bound, $\rpm(M_n)=\operatorname{rank}(M_n)=\lceil\log_2(n+1)\rceil$, which proves Theorem~\ref{thm:main}. \qed
+
+For $n=2^k-1$ only odd steps are used, and $M_n$ is the ruler matrix $R_k$ of the example above.
+
+\section{Computational confirmation}\label{sec:comp}
+
+The proof above is complete; the following checks were made independently of it.
+\begin{enumerate}
+\item An exhaustive enumeration in C of all ASMs of order $n\le9$ ($911{,}835{,}460$ matrices for $n=9$) computed the minimum number of distinct rows. It is $1,2,2,3,3,3,3,4,4$ for $n=1,\dots,9$, equal to $\lceil\log_2(n+1)\rceil$.
+\item An independent enumeration in Python/NumPy computed the real rank of every ASM of order $n\le 7$ ($218{,}348$ matrices for $n=7$). The minimum rank is again $\lceil\log_2(n+1)\rceil$, and for $n=7$ the ruler matrix $R_3$ is the only ASM of rank $3$.
+\item The matrices $M_n$ were built for all $n\le300$ and checked to be ASMs with exactly $\lceil\log_2(n+1)\rceil$ distinct rows; their exact rational rank was computed for $n\le80$.
+\item The ruler matrices $R_k$, $k\le7$, were checked to be ASMs with an explicit sign factorisation of size $k$ and rank $k$.
+\item The counterexamples for $n=6$ and $n=7$ (ASM property, factorisation $A=BC$ with $(0,\pm1)$ factors, and $\lceil2\sqrt{n+1}-2\rceil=4$) are verified in Lean~4 with Mathlib; the proof uses only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\end{enumerate}
+Code, data and the Lean file are available at\\ \url{https://github.com/nathanorlandogowda/asm-pm-rank}.
+
+\paragraph{Acknowledgement.} Computations and drafting were assisted by an AI system; all results were checked as described above.
+
+\begin{thebibliography}{9}
+\bibitem{BD} R.~A. Brualdi and G.~Dahl, The $\pm$-rank of a $(0,\pm1)$-matrix, \emph{Linear Algebra Appl.} 730 (2026) 318--343, doi:10.1016/j.laa.2025.10.021.
+\bibitem{BKMS} R.~A. Brualdi, K.~P. Kiernan, S.~A. Meyer and M.~W. Schroeder, Patterns of alternating sign matrices, \emph{Linear Algebra Appl.} 438 (2013) 3967--3990, doi:10.1016/j.laa.2012.03.009.
+\bibitem{Od} A.~M. Odlyzko, On the ranks of some $(0,1)$-matrices with constant row sums, \emph{J. Austral. Math. Soc. Ser. A} 31 (1981) 193--201, doi:10.1017/S1446788700033474.
+\end{thebibliography}
+
+\end{document}

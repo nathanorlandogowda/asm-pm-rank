@@ -82,4 +82,17 @@ cd lean && lake env lean AsmPmRank.lean   # inside a Lean 4.36.0 + Mathlib v4.36
 cd lean && lake env lean AsmRank.lean     # n = 6, 7 by direct computation
 ```
 
+Main theorems in `lean/AsmPmRank.lean` (namespace `AsmPm`); the definitions `IsASM` and `PmRankLE` follow Brualdi–Dahl literally:
+
+| Theorem | Statement |
+|---|---|
+| `min_pm_rank` | for n ≥ 1, `Nat.clog 2 (n + 1)` = ⌈log₂(n+1)⌉ is the least r such that some n×n ASM A satisfies `PmRankLE A r` |
+| `pmRank_lower` | lower bound: an n×n ASM with a (0,±1) factorization of inner dimension r has ⌈log₂(n+1)⌉ ≤ r |
+| `Amat_isASM`, `factor`, `Amat_pmRank` | the construction (`Amat`, the explicit n×n ASM) is an ASM and equals `Bmat * Cmat` |
+| `conjecture_compare` | ⌈log₂(n+1)⌉ ≤ ⌈2√(n+1) − 2⌉, with equality exactly for n ∈ {1, 2, 3, 4, 5, 8} |
+| `main` | `min_pm_rank` and the equality case of `conjecture_compare` together |
+| `n6_min` | the minimum for n = 6 is 3 |
+
+`#print axioms` for `min_pm_rank`, `main`, `conjecture_compare`, `n6_min` and `n6_conj` gives `propext`, `Classical.choice`, `Quot.sound` only (see `lean/axioms.txt`); the other theorems in the table are used inside these proofs.
+
 Computations and drafting were assisted by an AI system; all results were checked as described above.

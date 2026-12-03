@@ -3,7 +3,7 @@
 **A counterexample to Conjecture 5.4 of Brualdi and Dahl, *The ±-rank of a (0,±1)-matrix*,
 Linear Algebra and its Applications 730 (2026) 318–343, doi:10.1016/j.laa.2025.10.021.**
 
-Author: Nathan Orlando Gowda (Universitas Padjadjaran).
+Author: Nathan Orlando Gowda (Universitas Padjadjaran). Zenodo: [doi:10.5281/zenodo.24769796](https://doi.org/10.5281/zenodo.24769796). Note: [paper/gowda_asm_pm_rank.pdf](paper/gowda_asm_pm_rank.pdf).
 
 ## Statement
 
